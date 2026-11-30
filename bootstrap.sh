@@ -23,6 +23,25 @@ function dotfiles() {
         /usr/bin/git --git-dir="$DOTFILES_REPO" --work-tree="$HOME" "$@"
 }
 
+function registerClaudeHooks() {
+        # Register tracked Claude Code hooks in ~/.claude/settings.json
+        # (settings.json itself is machine-specific and not tracked).
+        if ! command -v jq >/dev/null 2>&1; then
+                echo "jq not found; skipping Claude Code hook registration."
+                return
+        fi
+        local settings="$HOME/.claude/settings.json"
+        local cmd="~/.claude/hooks/no-foreground-wait.sh"
+        mkdir -p "$HOME/.claude"
+        [ -f "$settings" ] || echo '{}' > "$settings"
+        local tmp
+        tmp="$(mktemp)"
+        jq --arg cmd "$cmd" '
+                if any(.hooks.PreToolUse[]?.hooks[]?; .command == $cmd) then .
+                else .hooks.PreToolUse += [{"matcher": "Bash", "hooks": [{"type": "command", "command": $cmd, "timeout": 5}]}]
+                end' "$settings" > "$tmp" && mv "$tmp" "$settings"
+}
+
 function doIt() {
         # Clone as a bare repo if it doesn't exist yet
         if [ ! -d "$DOTFILES_REPO" ]; then
@@ -46,6 +65,8 @@ function doIt() {
                         done
                 dotfiles checkout
         fi
+
+        registerClaudeHooks
 
         echo "Dotfiles installed successfully."
         source "$HOME/.zprofile"
