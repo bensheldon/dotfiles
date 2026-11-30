@@ -19,6 +19,7 @@ This will:
 1. Clone the repo as a bare repo to `~/.dotfiles.git`
 2. Checkout tracked files into `$HOME`, backing up any conflicts to `~/.dotfiles-backup/`
 3. Add a `dotfiles` alias to `.zshrc`
+4. Register tracked Claude Code hooks (`~/.claude/hooks/`) in `~/.claude/settings.json` with `jq` (idempotent; the rest of `settings.json` is left alone)
 
 ### Day-to-day usage
 
