@@ -19,7 +19,7 @@ The paper found these overused in model output. Each one is grammatical, but eac
 
 **Stacked nouns.** Three or more nouns in a row make the reader work out how they relate. Unpack them with prepositions or a verb.
 - Avoid: "job retry backoff configuration"
-- Write: "the setting that controls how long a job waits before retrying"
+- Write: "the configuration that controls how long a job waits before retrying"
 
 **Nouns used as verbs.** Use the ordinary verb unless the denominal verb is standard in the field (for example "commit" or "email").
 - Avoid: "This gates the rollout." "We'll timebox it." "That PR scopes the fix."
